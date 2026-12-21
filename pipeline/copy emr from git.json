@@ -1,0 +1,131 @@
+{
+	"name": "copy emr from git",
+	"properties": {
+		"activities": [
+			{
+				"name": "ForEach1",
+				"type": "ForEach",
+				"dependsOn": [],
+				"userProperties": [],
+				"typeProperties": {
+					"items": {
+						"value": "@pipeline().parameters.filelist",
+						"type": "Expression"
+					},
+					"activities": [
+						{
+							"name": "Copy csv from git",
+							"type": "Copy",
+							"state": "Inactive",
+							"onInactiveMarkAs": "Succeeded",
+							"dependsOn": [],
+							"policy": {
+								"timeout": "0.12:00:00",
+								"retry": 0,
+								"retryIntervalInSeconds": 30,
+								"secureOutput": false,
+								"secureInput": false
+							},
+							"userProperties": [],
+							"typeProperties": {
+								"source": {
+									"type": "DelimitedTextSource",
+									"storeSettings": {
+										"type": "AzureBlobFSReadSettings",
+										"recursive": true,
+										"enablePartitionDiscovery": false
+									},
+									"formatSettings": {
+										"type": "DelimitedTextReadSettings"
+									}
+								},
+								"sink": {
+									"type": "AzureSqlSink",
+									"writeBehavior": "insert",
+									"sqlWriterUseTableLock": false,
+									"disableMetricsCollection": false
+								},
+								"enableStaging": false,
+								"translator": {
+									"type": "TabularTranslator",
+									"typeConversion": true,
+									"typeConversionSettings": {
+										"allowDataTruncation": true,
+										"treatBooleanAsNumber": false
+									}
+								}
+							},
+							"inputs": [
+								{
+									"referenceName": "ds_DelimitedText1",
+									"type": "DatasetReference",
+									"parameters": {
+										"file_name": {
+											"value": "@item().file",
+											"type": "Expression"
+										}
+									}
+								}
+							],
+							"outputs": [
+								{
+									"referenceName": "DS_AzureSqlTable1",
+									"type": "DatasetReference",
+									"parameters": {
+										"table": {
+											"value": "@item().table",
+											"type": "Expression"
+										},
+										"schema": {
+											"value": "@item().schema",
+											"type": "Expression"
+										},
+										"db_name": {
+											"value": "@item()",
+											"type": "Expression"
+										}
+									}
+								}
+							]
+						}
+					]
+				}
+			}
+		],
+		"parameters": {
+			"filelist": {
+				"type": "array",
+				"defaultValue": [
+					{
+						"file": "departments.csv",
+						"schema": "dbo",
+						"table": "departments"
+					},
+					{
+						"file": "encounters.csv",
+						"schema": "dbo",
+						"table": "encounters"
+					},
+					{
+						"file": "patients.csv",
+						"schema": "dbo",
+						"table": "patients"
+					},
+					{
+						"file": "providers.csv",
+						"schema": "dbo",
+						"table": "providers"
+					},
+					{
+						"file": "transactions.csv",
+						"schema": "dbo",
+						"table": "transactions"
+					}
+				]
+			}
+		},
+		"annotations": [],
+		"lastPublishTime": "2026-12-20T13:56:08Z"
+	},
+	"type": "Microsoft.DataFactory/factories/pipelines"
+}

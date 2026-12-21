@@ -1,0 +1,16 @@
+{
+	"name": "df-trendytech",
+	"properties": {
+		"trustModeClaimForMi": {
+			"value": "Disabled",
+			"editable": true,
+			"isExplicitlySet": false
+		}
+	},
+	"location": "southeastasia",
+	"identity": {
+		"type": "SystemAssigned",
+		"principalId": "ff89f5f9-2e83-4db8-b932-82a37744d491",
+		"tenantId": "8be0cb7f-2393-4d1c-b2e6-c3b2bb32611c"
+	}
+}
