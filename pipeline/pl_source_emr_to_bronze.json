@@ -245,7 +245,7 @@
 										}
 									},
 									{
-										"name": "Copy data1",
+										"name": "incremental_load",
 										"type": "Copy",
 										"dependsOn": [
 											{
@@ -335,7 +335,7 @@
 										"type": "Lookup",
 										"dependsOn": [
 											{
-												"activity": "Copy data1",
+												"activity": "incremental_load",
 												"dependencyConditions": [
 													"Succeeded"
 												]
@@ -353,7 +353,7 @@
 											"source": {
 												"type": "AzureDatabricksDeltaLakeSource",
 												"query": {
-													"value": "@concat('insert into audit.load_logs ()')",
+													"value": "@concat('insert into audit.load_logs(data_source,tablename\n,numberofrowscopied,watermarkcolumnname,loaddate) values (''',item().datasource,''',''',item().tablename,''',''',activity('incremental_load').output.rowscopied,''',''',item().watermark,''',''',utcNow(),''')')",
 													"type": "Expression"
 												}
 											},
