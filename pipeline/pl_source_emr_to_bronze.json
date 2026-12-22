@@ -268,7 +268,7 @@
 											"source": {
 												"type": "AzureSqlSource",
 												"sqlReaderQuery": {
-													"value": "@concat('select *,''',item().datasource,''' as datasource from',item().tablename,'where',item().watermark,'>= ''',activity('Fetch_logs').output.firstRow.last_fetched_date,'''')",
+													"value": "@concat('select *,''', item().datasource, ''' as datasource from ', item().tablename, ' where ', item().watermark, ' >= ''', activity('Fetch_logs').output.firstRow.last_fetched_date, '''')",
 													"type": "Expression"
 												},
 												"queryTimeout": "02:00:00",
@@ -386,7 +386,7 @@
 											"source": {
 												"type": "AzureSqlSource",
 												"sqlReaderQuery": {
-													"value": "@concat('select *,''',item().datasource,'''as datasource from',item().tablename)",
+													"value": "@concat('select *,''', item().datasource, ''' as datasource from ', item().tablename)",
 													"type": "Expression"
 												},
 												"queryTimeout": "02:00:00",
